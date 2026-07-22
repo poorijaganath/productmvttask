@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Registration</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.20.0/css/mdb.min.css">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-box-open"></i>
+                        Product Registration
+                    </h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            {% render_field form.ProductName class="form-control" placeholder="Enter Product Name" %}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Product Price</label>
+                            {% render_field form.ProductPrice class="form-control" placeholder="Enter Product Price" %}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Product Description</label>
+                            {% render_field form.ProductDescription class="form-control" rows="4" placeholder="Enter Product Description" %}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Product Image</label>
+                            {% render_field form.ProductImage class="form-control-file" %}
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-md">
+                            <i class="fas fa-save"></i>
+                            Save Product
+                        </button>
+                        <a href="{% url 'ProductList' %}" class="btn btn-info btn-md ">Back</a>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
